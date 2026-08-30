@@ -62,7 +62,7 @@ We may update this Privacy Policy from time to time. We will notify you of any c
 
 If you have any questions about this Privacy Policy, please contact us:
 
-- **Email:** query.dharma@gmail.com
+- **Feedback Form:** [https://docs.google.com/forms/d/e/1FAIpQLSfWOc2Rgm6zIVjB-GR7SY11J0ShWa2SZUZ6kQmbS0Vs_k-pGA/viewform](https://docs.google.com/forms/d/e/1FAIpQLSfWOc2Rgm6zIVjB-GR7SY11J0ShWa2SZUZ6kQmbS0Vs_k-pGA/viewform)
 
 ## Your Rights
 
