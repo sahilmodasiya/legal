@@ -87,7 +87,9 @@ We do not sell your information. We do not show advertisements. We do not use yo
 
 ## Sharing and Export
 
-When you share or export a quotation or bill (as text, an image, a PDF, or a backup file), the app hands it to the app or location you choose, such as WhatsApp, email, your files or cloud storage. That content then belongs to that service and its privacy policy applies.
+When you share or export a quotation, bill, payment statement, payment receipt, labour pay slip or product catalogue (as text, an image, a PDF, or a backup file), the app builds it on your device and hands it to the app or location you choose, such as WhatsApp, email, your files or cloud storage. That content then belongs to that service and its privacy policy applies.
+
+Receipts, statements and slips can include your business details (such as name, address, GST number, email, signature and payment QR code), the customer's or worker's name and phone number, and payment amounts, dates and methods. Check what a document shows before you send it.
 
 Backup files you export contain your customer, business and labour data. Store them somewhere safe and delete copies you no longer need.
 
