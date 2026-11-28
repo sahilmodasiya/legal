@@ -2,7 +2,7 @@
 
 **Swift Quote**
 **Publisher:** Dharma Services
-**Last Updated:** November 25, 2026
+**Last Updated:** November 28, 2026
 
 ## Introduction
 
@@ -13,8 +13,8 @@ Swift Quote ("we", "our", or "us") is an app for creating quotations and bills, 
 - You sign in with your Google account. We receive your name, email address and profile photo from Google. You can also use the app without an account; that data then stays on your device.
 - Your quotations, bills, payments, customers, products, labour records, settings and the images you add (logo, signature, QR code, watermark, attachments and photos) are synced to our cloud database (Google Firebase) so they are backed up and available after you sign in again.
 - We keep basic account information (plan, trial and subscription dates, last active time, and a summary of how much you store) to manage access to the app.
-- Paid plans are bought on the web through Razorpay. We never see or store your card, UPI or bank details.
-- The app does not show ads and does not use analytics or crash-reporting services.
+- Paid plans are bought through Google Play in the Android app (version 1.5.0 and later), or through Razorpay on the web and in earlier Android versions. We never see or store your card, UPI or bank details.
+- The app does not show ads and does not use analytics services. The Android app (version 1.5.0 and later) sends crash and error reports to Firebase Crashlytics so that we can fix problems.
 - When you share or export a quotation or bill, it goes to the app or location you choose.
 
 ## Information We Collect
@@ -45,13 +45,21 @@ We use this to give you access to the app, manage your trial or subscription, an
 
 This data is stored in Google Firebase (Cloud Firestore) under your account. It is also kept on your device so the app works offline, and changes sync when you are online.
 
+### Plan payments (Google Play)
+
+In the Android app (version 1.5.0 and later), paid plans (Pro and Business) are bought through Google Play. Google, not us, collects and processes your payment details. We send Google your account ID with the purchase, and we receive and check the product, the purchase token and the order ID. We keep a record of each purchase (account ID, plan, order ID, a fingerprint of the purchase token and the date) to switch your plan on and to keep accounting and support records.
+
 ### Plan payments (Razorpay)
 
-Paid plans (Pro and Business) are bought on the web. When you pay, a Razorpay payment sheet opens. Razorpay, not us, collects and processes your card, UPI, netbanking or wallet details. We pre-fill your name, email address and, if you entered one, your business phone number so you do not have to type them.
+On the web, and in Android app versions before 1.5.0, paid plans are bought through Razorpay. When you pay, a Razorpay payment sheet opens. Razorpay, not us, collects and processes your card, UPI, netbanking or wallet details. We pre-fill your name, email address and, if you entered one, your business phone number so you do not have to type them.
 
 From Razorpay we receive and store a record of each payment: the payment and order IDs, the amount, the plan, the status and your email address. We use it to switch your plan on and to keep accounting and support records. We never receive your card number, UPI ID or bank details.
 
-When you tap Pay in the Android app, the app opens our web checkout in your browser and signs you in there with a one-time code that expires after two minutes and can be used once. The code is not your password and is deleted when used.
+In Android app versions before 1.5.0, tapping Pay opens our web checkout in your browser and signs you in there with a one-time code that expires after two minutes and can be used once. The code is not your password and is deleted when used.
+
+### Crash and error reports (Android app)
+
+From version 1.5.0, the Android app sends reports to Firebase Crashlytics when it crashes or when something fails. A report can contain the error message and the steps leading to it, technical stack traces, your device model and Android version, the app version, an installation identifier, your account ID and your plan. Before an error message is sent, the app removes email addresses, phone numbers and sign-in codes from it. We do not deliberately include your business data. Google keeps crash data for 90 days.
 
 ### Information kept on your device only
 
@@ -61,7 +69,8 @@ When you tap Pay in the Android app, the app opens our web checkout in your brow
 
 ### Device permissions
 
-- **Internet and network state:** to sign in, sync your data and open the web checkout.
+- **Internet and network state:** to sign in, sync your data and send error reports.
+- **Google Play billing:** to buy a plan in the app.
 - **Notifications, exact alarms and run at startup:** to show payment reminders for bills that are due or overdue. Reminders are created on your device. You can turn them off in the app's Settings or in your device settings.
 
 Swift Quote does not request access to your contacts, location, camera or microphone. When you add an image, you pick the file yourself through your device's file or photo picker.
@@ -75,6 +84,7 @@ We use your information to:
 - apply your business details, language and settings
 - manage your trial and subscription, process plan payments and show account notices
 - send payment reminders on your device
+- find and fix crashes and errors
 - respond to support requests
 
 We do not sell your information. We do not show advertisements. We do not use your business data or your customers' data for advertising or profiling.
@@ -109,18 +119,20 @@ Quotations contain personal information about your customers, such as names, add
 - We keep your account and synced data while your account exists.
 - You can edit or delete any quotation, bill, payment, customer, product or labour record inside the app. Deleted records are removed from your synced data.
 - To delete your account and all synced data, email us at [team@dharmaservices.in](mailto:team@dharmaservices.in) from the email address you signed in with. We will delete your account and synced data and confirm when it is done.
-- Records of plan payments (payment ID, amount, plan, date) may be kept after deletion for as long as tax, accounting or legal rules require.
+- Records of plan payments (payment or order ID, amount, plan, date) may be kept after deletion for as long as tax, accounting or legal rules require.
 - Signing out does not delete your synced data. To remove data stored on your device, clear the app's storage or uninstall the app.
 
 ## Third-Party Services
 
 - **Google Firebase (Authentication and Cloud Firestore):** for Google sign-in and storing your synced data. Governed by [Google's Privacy Policy](https://policies.google.com/privacy) and the [Firebase privacy information](https://firebase.google.com/support/privacy).
-- **Razorpay:** processes plan payments. Governed by [Razorpay's Privacy Policy](https://razorpay.com/privacy/).
-- **Vercel:** hosts the web app and runs the small server functions that create payment orders, receive payment confirmations from Razorpay and sign you in to the web checkout. Governed by [Vercel's Privacy Policy](https://vercel.com/legal/privacy-policy).
+- **Google Play:** processes plan payments in the Android app. Governed by [Google's Privacy Policy](https://policies.google.com/privacy).
+- **Firebase Crashlytics:** receives crash and error reports from the Android app. Governed by the [Firebase privacy information](https://firebase.google.com/support/privacy).
+- **Razorpay:** processes plan payments on the web and in earlier Android versions. Governed by [Razorpay's Privacy Policy](https://razorpay.com/privacy/).
+- **Vercel:** hosts the web app and runs the small server functions that create payment orders, receive payment confirmations from Razorpay, check Google Play purchases and sign you in to the web checkout. Governed by [Vercel's Privacy Policy](https://vercel.com/legal/privacy-policy).
 - **Cloudflare:** provides the domain name (DNS) for dharmaservices.in. Governed by [Cloudflare's Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 - **Apps you share to:** such as WhatsApp or email, when you choose to share.
 
-Swift Quote does not include advertising, analytics, social-media or crash-reporting SDKs.
+Swift Quote does not include advertising, analytics or social-media SDKs. The only reporting SDK is Firebase Crashlytics, described above.
 
 ## Children's Privacy
 
